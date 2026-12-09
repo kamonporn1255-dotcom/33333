@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta property="og:type" content="website"><meta property="og:title" content="การพัฒนาชิ้นงานโครงงานวิทยาศาสตร์"><meta property="og:description" content="เรียนรู้วัสดุ การออกแบบ ทดสอบ และพัฒนาชิ้นงาน ผ่านบทเรียนแบบกดดูรายละเอียด"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🔬%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#17134b">
+<title>การพัฒนาชิ้นงานโครงงานวิทยาศาสตร์</title>
+<style>
+:root{--ink:#211d52;--purple:#6d4cff;--blue:#35b8ff;--pink:#ff6fb1;--yellow:#ffd76a;--mint:#68e0c0;--paper:#f7f7ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 5%,#e6dcff 0,transparent 28%),radial-gradient(circle at 95% 25%,#d8f6ff 0,transparent 26%),#f7f7ff}
+header{padding:34px 20px 28px;background:linear-gradient(130deg,#21165f,#4932a7 55%,#147fb5);color:#fff;position:relative;overflow:hidden}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:#ffffff12;filter:blur(1px)}header:before{width:260px;height:260px;right:-60px;top:-100px}header:after{width:170px;height:170px;left:45%;bottom:-120px}
+.hero{max-width:1100px;margin:auto;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.eyebrow{display:inline-block;padding:7px 13px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff16;font-size:.82rem;letter-spacing:.04em}
+h1{font-size:clamp(1.8rem,4.5vw,3.25rem);line-height:1.2;margin:15px 0 10px;max-width:760px}
+header p{margin:0;color:#e6e3ff;line-height:1.7;max-width:720px}
+.hero-art{width:180px;min-width:130px;filter:drop-shadow(0 16px 15px #08052d55);transform:rotate(4deg)}
+main{max-width:1100px;margin:28px auto 60px;padding:0 18px}
+.intro{background:#fff;border:1px solid #e8e5ff;border-radius:22px;padding:18px 20px;box-shadow:0 10px 28px #34217c0c;margin-bottom:22px;display:flex;gap:14px;align-items:flex-start}
+.intro .bulb{font-size:1.8rem}.intro p{margin:3px 0;line-height:1.65}
+.section{margin:22px 0;background:#fff;border:1px solid #e9e7ff;border-radius:24px;overflow:hidden;box-shadow:0 12px 30px #30216d0c}
+.section-head{padding:17px 20px;display:flex;gap:14px;align-items:center;background:linear-gradient(100deg,var(--tint),#fff 82%)}
+.number{width:48px;height:48px;flex:none;border-radius:16px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.35rem;font-weight:900;box-shadow:0 7px 0 var(--accentD,#17134b),0 10px 18px var(--accentS,#6d4cff44);transform:translateY(-2px)}
+.section-head h2{margin:0;font-size:clamp(1.08rem,2.7vw,1.4rem)}
+.section-head p{margin:4px 0 0;color:#6b6888;font-size:.91rem}
+.subtopics{padding:6px 18px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.topic{border:1px solid #e9e7f5;border-radius:16px;padding:14px 15px;background:linear-gradient(145deg,#fff,#fbfaff);text-align:left;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:12px;min-height:68px;transition:.2s;box-shadow:0 4px 0 #efedfa}
+.topic:hover,.topic:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 7px 0 var(--accentL,#e6e0ff),0 12px 20px #28205c12;outline:none}
+.topic .subnum{font-weight:850;color:var(--accent);font-size:.92rem;white-space:nowrap}
+.topic .topic-name{font-weight:700;line-height:1.45;flex:1}
+.topic .arrow{width:29px;height:29px;border-radius:10px;background:var(--tint);display:grid;place-items:center;color:var(--accent);font-size:1.1rem;font-weight:900}
+footer{text-align:center;color:#777493;padding:0 18px 30px;font-size:.88rem}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:#11102dcc;z-index:10;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.dialog{width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:25px;box-shadow:0 25px 80px #0005;position:relative}
+.dialog-top{padding:22px 24px 18px;background:linear-gradient(120deg,var(--modal-accent,#6d4cff),#3d2a91);color:#fff;border-radius:25px 25px 0 0}
+.dialog-top .small{font-size:.83rem;color:#e9e5ff}
+.dialog-top h2{margin:7px 45px 0 0;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.35}
+.close{position:absolute;right:15px;top:15px;border:0;background:#ffffff25;color:#fff;width:38px;height:38px;border-radius:13px;font-size:1.45rem;cursor:pointer}
+.dialog-body{padding:22px 24px}
+.dialog-body p{line-height:1.75;margin:0 0 15px;color:#484563}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.detail{padding:14px;border-radius:16px;background:#f6f4ff;border:1px solid #eae6ff}
+.detail h3{font-size:.98rem;margin:0 0 7px;color:#4d3ba1}
+.detail p,.detail li{font-size:.92rem;line-height:1.65;color:#514e6b}
+.detail ul{padding-left:20px;margin:0}
+.detail.wide{grid-column:1/-1}
+.dialog-actions{display:flex;justify-content:space-between;gap:10px;padding:0 24px 22px}
+.navbtn{border:0;border-radius:13px;padding:11px 16px;font-weight:750;cursor:pointer;background:#eeeaff;color:#4d3ba1}
+.navbtn.primary{background:#5138bc;color:#fff}.navbtn:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:650px){header{padding:27px 17px 24px}.hero-art{width:112px;min-width:95px}.subtopics{grid-template-columns:1fr;padding:5px 13px 15px;gap:9px}.section-head{padding:15px}.intro{padding:15px}.detail-grid{grid-template-columns:1fr}.detail.wide{grid-column:auto}.dialog-body{padding:18px}.dialog-top{padding:20px}.dialog-actions{padding:0 18px 18px}.topic{min-height:62px}}
+@media(max-width:390px){.hero-art{width:82px;min-width:82px}.eyebrow{font-size:.72rem}.number{width:42px;height:42px;border-radius:14px}}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light}
+body{font-family:system-ui,-apple-system,"Segoe UI","Thonburi","Noto Sans Thai","Sarabun",Tahoma,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;font-size:inherit;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+header{padding-top:calc(34px + env(safe-area-inset-top,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+main{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+footer{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.modal{padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));-webkit-perspective:1200px;perspective:1200px}
+.dialog{max-height:92vh;max-height:92dvh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.dialog.pop{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:rotateX(-16deg) translateY(30px) scale(.92)}to{opacity:1;transform:none}}
+.hero-art{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(4deg)}
+.gem{position:absolute;width:46px;height:46px;z-index:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;animation:spin3d 14s linear infinite}
+.gem i{position:absolute;left:0;top:0;width:46px;height:46px;border:1px solid #ffffff80;background:linear-gradient(135deg,#ffffff40,#ffffff12)}
+.gem .f1{transform:translateZ(23px)}.gem .f2{transform:rotateY(180deg) translateZ(23px)}.gem .f3{transform:rotateY(90deg) translateZ(23px)}.gem .f4{transform:rotateY(-90deg) translateZ(23px)}.gem .f5{transform:rotateX(90deg) translateZ(23px)}.gem .f6{transform:rotateX(-90deg) translateZ(23px)}
+.g1{right:38%;top:34px}.g2{left:3%;bottom:26px;width:34px;height:34px;animation-duration:10s;animation-direction:reverse}
+@keyframes spin3d{from{transform:perspective(500px) rotateX(20deg) rotateY(0)}to{transform:perspective(500px) rotateX(20deg) rotateY(360deg)}}
+.section{box-shadow:0 8px 0 #e4e0fa,0 20px 34px #30216d1a}
+.number{animation:coin 8s ease-in-out infinite}
+@keyframes coin{0%,75%{transform:perspective(300px) translateY(-2px) rotateY(0)}100%{transform:perspective(300px) translateY(-2px) rotateY(360deg)}}
+.topic.t3{transform:perspective(700px) translateY(var(--ly,0px)) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .3s ease,box-shadow .2s,border-color .2s}
+.topic.t3.on{transition:transform .08s linear,box-shadow .2s}
+@media(hover:hover){.topic.t3:hover{--ly:-4px}}
+.topic.t3:active{--ly:3px;box-shadow:0 1px 0 #efedfa}
+.topic .arrow{transform:translate(calc(var(--px,0)*8px),calc(var(--py,0)*8px));transition:transform .2s}
+.navbtn{box-shadow:0 4px 0 #d6cff5}.navbtn.primary{box-shadow:0 4px 0 #35237f}.navbtn:active{transform:translateY(3px);box-shadow:none}
+.js .section{transition:opacity .7s ease,transform .7s ease}
+.js .section:not(.in){opacity:0;transform:perspective(900px) translateY(40px) rotateX(10deg)}
+@media(max-width:650px){.g2{display:none}.g1{right:6%;top:auto;bottom:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.gallery{background:#fff;border:1px solid #e8e5ff;border-radius:22px;padding:18px 18px 20px;margin-bottom:22px;box-shadow:0 8px 0 #e4e0fa,0 18px 30px #30216d14}.gallery h2{margin:0 0 4px;font-size:1.2rem}.gallery>p{margin:0 0 14px;color:#6b6888;font-size:.9rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.gtile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border-radius:18px;background:linear-gradient(145deg,#fff,#f6f3ff);border:1px solid #e9e7f5;box-shadow:0 5px 0 #e4e0fa;font-weight:700;font-size:.85rem;text-align:center;animation:bob 5s ease-in-out infinite}
+.gtile:nth-child(2n){animation-delay:-1.5s}.gtile:nth-child(3n){animation-delay:-3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.mico{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:25px;line-height:1;background:linear-gradient(145deg,#fff,#e9e4ff);box-shadow:0 4px 0 #d9d2f7,0 9px 14px #30216d22}.mico svg{width:72%;height:72%}
+.gtile .mico{width:70px;height:70px;border-radius:21px;font-size:38px}
+@media(hover:hover){.gtile:hover{transform:perspective(500px) rotateY(14deg) rotateX(-6deg) translateY(-4px)}}
+.mats{list-style:none;padding:0!important;display:grid;gap:9px}.mat{display:flex;align-items:center;gap:11px}
+</style>
+</head>
+<body>
+<header>
+<div class="gem g1"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div><div class="gem g2"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div>
+ <div class="hero">
+  <div>
+   <span class="eyebrow">SCIENCE PROJECT • LEARN & CREATE</span>
+   <h1>การพัฒนาชิ้นงาน<br>โครงงานวิทยาศาสตร์</h1>
+   <p>เรียนรู้ตั้งแต่การวิเคราะห์วัสดุ เลือกใช้อุปกรณ์ ออกแบบและสร้างต้นแบบ ไปจนถึงการทดสอบ ปรับปรุง และนำชิ้นงานไปใช้จริง</p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 200 200" role="img" aria-label="ภาพหลอดทดลองและเฟืองวิทยาศาสตร์">
+   <defs><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#80eaff"/><stop offset="1" stop-color="#6d4cff"/></linearGradient></defs>
+   <circle cx="100" cy="100" r="88" fill="#ffffff18" stroke="#ffffff55" stroke-width="2"/>
+   <path d="M72 38h42v9h-8v49l31 49q8 15-9 18H58q-17-3-8-18l31-49V47h-9z" fill="#fff" stroke="#d9f7ff" stroke-width="4"/>
+   <path d="M70 121h48l17 27q5 9-7 10H60q-12-1-7-10z" fill="url(#g1)"/>
+   <circle cx="82" cy="132" r="5" fill="#fff"/><circle cx="103" cy="144" r="4" fill="#fff"/>
+   <path d="M129 48l5-12 8 5 11-3 4-9 10 5-1 10 8 8 10-1 3 11-9 5-3 11 5 8-8 8-9-5-11 3-5 9-11-4 1-10-8-8-10 1-3-11 9-5 3-11z" fill="#ffd76a" stroke="#fff" stroke-width="3"/>
+   <circle cx="153" cy="63" r="12" fill="#4932a7" stroke="#fff" stroke-width="4"/>
+   <path d="M36 53l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2z" fill="#ff83bd"/>
+  </svg>
+ </div>
+</header>
+<main>
+ <div class="intro"><div class="bulb">💡</div><p><b>วิธีใช้งาน:</b> เลือกหัวข้อย่อยที่สนใจเพื่อเปิดอ่านรายละเอียด แต่ละหัวข้อมีคำอธิบาย สิ่งที่ควรพิจารณา อุปกรณ์หรือวัสดุที่เกี่ยวข้อง และตัวอย่างการนำไปใช้ สามารถกดดูได้ทั้งบนคอมพิวเตอร์ แท็บเล็ต และโทรศัพท์</p></div>
+ <div class="gallery"><h2>🧰 คลังวัสดุและอุปกรณ์</h2><p>ภาพวัสดุและเครื่องมือหลักที่ใช้ในโครงงาน และจะแสดงในแต่ละหัวข้อด้วย</p><div class="gal" id="gal"></div></div>
+ <div id="curriculum"></div>
+</main>
+<footer>กดเลือกหัวข้อเพื่อเรียนรู้ • ออกแบบให้ใช้งานได้ทั้งโทรศัพท์ iPad และคอมพิวเตอร์</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="dialog">
+  <div class="dialog-top"><div class="small" id="modalSection"></div><h2 id="modalTitle"></h2><button class="close" id="close" aria-label="ปิด">×</button></div>
+  <div class="dialog-body">
+   <p id="description"></p>
+   <div class="detail-grid">
+    <div class="detail"><h3>🎯 จุดประสงค์ / สิ่งที่ควรรู้</h3><ul id="goals"></ul></div>
+    <div class="detail"><h3>🧰 อุปกรณ์หรือวัสดุที่เกี่ยวข้อง</h3><ul id="materials"></ul></div>
+    <div class="detail wide"><h3>📝 แนวทางดำเนินงาน</h3><p id="steps"></p></div>
+    <div class="detail wide"><h3>🌟 ตัวอย่างและการนำไปใช้</h3><p id="example"></p></div>
+   </div>
+  </div>
+  <div class="dialog-actions"><button class="navbtn" id="prev">← หัวข้อก่อนหน้า</button><button class="navbtn primary" id="next">หัวข้อถัดไป →</button></div>
+ </div>
+</div>
+<script>
+const sections=[
+{title:"วิเคราะห์วัสดุ",desc:"ศึกษาว่าวัสดุแต่ละชนิดมีคุณสมบัติอย่างไร เหมาะกับหน้าที่ใด และควรเลือกใช้วัสดุแบบไหนให้ชิ้นงานแข็งแรง ปลอดภัย และคุ้มค่า",color:"#7655e8",tint:"#f0ebff",items:[
+["ประเภทของวัสดุ","วัสดุที่ใช้ทำชิ้นงานแบ่งได้หลายกลุ่ม เช่น ไม้ โลหะ พลาสติก กระดาษ ยาง และวัสดุธรรมชาติ การรู้จักประเภทช่วยให้เลือกวัสดุได้ตรงกับลักษณะงาน",["จำแนกวัสดุตามแหล่งกำเนิดและลักษณะ","พิจารณาความเหมาะสมกับชิ้นงาน","คำนึงถึงการนำกลับมาใช้ใหม่"],["ไม้หรือไม้ไผ่","พลาสติกและอะคริลิก","โลหะ กระดาษ และวัสดุรีไซเคิล"],"สำรวจวัสดุที่หาได้ในท้องถิ่น แล้วจัดกลุ่มตามชนิดและการใช้งาน ก่อนเลือกวัสดุที่เหมาะกับต้นแบบ","โครงงานกระถางรดน้ำอัตโนมัติอาจใช้ขวดพลาสติกรีไซเคิลเป็นภาชนะ และใช้ไม้ทำฐานรอง"],
+["คุณสมบัติของวัสดุ","คุณสมบัติเป็นลักษณะเฉพาะที่บอกว่าวัสดุเหมาะกับงานแบบใด เช่น ความแข็งแรง ความยืดหยุ่น การดูดซึมน้ำ การนำไฟฟ้า และการทนความร้อน",["ความแข็งแรงและความทนทาน","น้ำหนักและความยืดหยุ่น","การดูดซึมน้ำและการทนความร้อน"],["ไม้บรรทัดหรือเครื่องชั่ง","น้ำและภาชนะทดลอง","อุปกรณ์ทดสอบอย่างง่าย"],"กำหนดคุณสมบัติที่ต้องการ แล้วทดสอบวัสดุภายใต้เงื่อนไขเดียวกัน บันทึกผลเพื่อเปรียบเทียบ","ถ้าต้องทำสะพานจำลอง ควรทดสอบการรับน้ำหนักและความแข็งแรงของวัสดุก่อน"],
+["การเปรียบเทียบวัสดุ","การเปรียบเทียบช่วยให้เห็นข้อดี ข้อจำกัด และต้นทุนของวัสดุแต่ละชนิด โดยใช้เกณฑ์เดียวกันในการประเมิน",["กำหนดเกณฑ์เปรียบเทียบ","ทดลองด้วยวิธีเดียวกัน","บันทึกผลเป็นตาราง"],["ตัวอย่างวัสดุแต่ละชนิด","เครื่องชั่งหรืออุปกรณ์วัด","ตารางบันทึกผล"],"เลือกวัสดุอย่างน้อย 2–3 ชนิด ทดสอบตามเกณฑ์เดียวกัน แล้วสรุปผลเป็นตารางหรือกราฟ","เปรียบเทียบกระดาษ พลาสติก และผ้าในด้านการซึมน้ำ เพื่อเลือกวัสดุทำหลังคาจำลอง"],
+["การเลือกวัสดุที่เหมาะสม","เลือกวัสดุโดยพิจารณาความสามารถในการทำงาน ความปลอดภัย ราคา ความคงทน และผลกระทบต่อสิ่งแวดล้อม",["ตรงกับหน้าที่ของชิ้นงาน","หาได้ง่ายและราคาเหมาะสม","ปลอดภัยและลดของเสีย"],["รายการวัสดุและราคา","ข้อมูลคุณสมบัติจากการทดลอง","แบบร่างชิ้นงาน"],"จัดลำดับความสำคัญของเกณฑ์ แล้วให้คะแนนวัสดุแต่ละชนิดเพื่อช่วยตัดสินใจ","เลือกพลาสติกที่แข็งแรง น้ำหนักเบา และนำกลับมาใช้ซ้ำได้สำหรับกล่องอุปกรณ์"]]},
+{title:"อุปกรณ์และวัตถุดิบ",desc:"ทำความรู้จักเครื่องมือ วัสดุ และชิ้นส่วนที่ต้องใช้ในการผลิต รวมถึงหน้าที่ วิธีเลือก และวิธีใช้งานอย่างปลอดภัย",color:"#169fbe",tint:"#e5f9ff",items:[
+["อุปกรณ์ที่ใช้ในการผลิต","เครื่องมือช่วยตัด วัด ยึด ประกอบ หรือขึ้นรูปชิ้นงาน ควรเลือกให้เหมาะกับวัสดุและระดับความละเอียดของงาน",["รู้จักหน้าที่ของเครื่องมือ","เลือกเครื่องมือให้เหมาะกับงาน","ตรวจสภาพก่อนใช้งาน"],["ไม้บรรทัดและตลับเมตร","กรรไกรและคัตเตอร์","ไขควง คีม และปืนกาว"],"เตรียมเครื่องมือให้ครบ ตรวจความพร้อม และจัดพื้นที่ทำงานให้เป็นระเบียบ","ใช้ไม้บรรทัดวัดขนาด ใช้กรรไกรตัดวัสดุบาง และใช้กาวยึดชิ้นส่วนตามความเหมาะสม"],
+["วัสดุและวัตถุดิบ","สิ่งที่นำมาเป็นส่วนประกอบของชิ้นงาน อาจเป็นวัสดุหลัก วัสดุเชื่อมต่อ หรือชิ้นส่วนอิเล็กทรอนิกส์",["แยกวัสดุหลักและวัสดุประกอบ","ตรวจคุณภาพและปริมาณ","คำนวณวัสดุที่ต้องใช้"],["วัสดุหลัก เช่น ไม้หรือพลาสติก","วัสดุยึดติด เช่น กาวหรือนอต","ชิ้นส่วน เช่น สายไฟหรือเซนเซอร์"],"ทำบัญชีรายการวัสดุ ระบุจำนวน ขนาด และงบประมาณก่อนเริ่มผลิต","เครื่องให้อาหารปลาอัตโนมัติอาจใช้ภาชนะเก็บอาหาร มอเตอร์ สายไฟ และชุดควบคุม"],
+["หน้าที่ของอุปกรณ์แต่ละชนิด","อุปกรณ์แต่ละชิ้นมีบทบาทต่างกัน การเข้าใจหน้าที่ช่วยให้ประกอบได้ถูกต้องและแก้ปัญหาได้ง่าย",["อธิบายหน้าที่ของอุปกรณ์","รู้ตำแหน่งการติดตั้ง","เข้าใจความสัมพันธ์ของชิ้นส่วน"],["คู่มือหรือภาพแสดงชิ้นส่วน","ป้ายชื่ออุปกรณ์","แผนภาพการประกอบ"],"ทำรายการอุปกรณ์พร้อมเขียนหน้าที่และตำแหน่งใช้งาน อาจใช้ภาพประกอบเพื่อให้เข้าใจง่าย","ในระบบรดน้ำอัตโนมัติ เซนเซอร์ตรวจความชื้นทำหน้าที่วัดความชื้น ส่วนปั๊มน้ำทำหน้าที่ส่งน้ำ"],
+["การเลือกและใช้งานอย่างปลอดภัย","การใช้เครื่องมืออย่างถูกวิธีช่วยลดอุบัติเหตุและยืดอายุการใช้งานของอุปกรณ์",["อ่านคำแนะนำก่อนใช้","สวมอุปกรณ์ป้องกันที่เหมาะสม","เก็บเครื่องมือหลังใช้งาน"],["แว่นตานิรภัย","ถุงมือที่เหมาะกับงาน","กล่องเก็บเครื่องมือ"],"ตรวจพื้นที่ทำงาน ใช้เครื่องมือทีละชนิดตามขั้นตอน และให้ครูหรือผู้เชี่ยวชาญดูแลเมื่อใช้เครื่องมือเสี่ยง","สวมแว่นตาขณะตัดหรือเจาะวัสดุ และถอดปลั๊กอุปกรณ์ไฟฟ้าก่อนปรับแต่ง"]]},
+{title:"การออกแบบและสร้างชิ้นงาน",desc:"เปลี่ยนแนวคิดให้เป็นแบบร่างและต้นแบบ วางแผนขั้นตอนการผลิต และประกอบชิ้นงานให้ตอบโจทย์ปัญหาที่ต้องการแก้ไข",color:"#e58a24",tint:"#fff4e4",items:[
+["แนวคิดและการกำหนดปัญหา","เริ่มจากปัญหาหรือความต้องการที่ชัดเจน แล้วคิดแนวทางแก้ไขที่เป็นไปได้ โดยคำนึงถึงผู้ใช้และข้อจำกัด",["ระบุปัญหาและสาเหตุ","กำหนดเป้าหมายของชิ้นงาน","คิดแนวทางแก้ไขหลายแบบ"],["กระดาษจดแนวคิด","ข้อมูลจากการสำรวจผู้ใช้","ตัวอย่างชิ้นงานที่เกี่ยวข้อง"],"เขียนปัญหาเป็นประโยคสั้น ๆ ระดมความคิด และเลือกแนวคิดที่ทำได้จริงภายใต้งบประมาณและเวลา","หากต้นไม้ขาดน้ำระหว่างวัน อาจออกแบบระบบรดน้ำที่ทำงานตามค่าความชื้นดิน"],
+["การเขียนแบบและวางแผน","แบบร่างช่วยกำหนดรูปร่าง ขนาด ตำแหน่งชิ้นส่วน และลำดับการประกอบก่อนลงมือจริง",["วาดภาพหลายมุมมอง","ระบุขนาดและวัสดุ","วางแผนเวลาและงบประมาณ"],["กระดาษกราฟหรือสมุด","ไม้บรรทัดและดินสอ","โปรแกรมออกแบบ (ถ้ามี)"],"วาดภาพร่างพร้อมคำอธิบาย ระบุขนาดโดยประมาณ และทำรายการชิ้นส่วนที่ต้องเตรียม","วาดแบบกล่องคัดแยกขยะโดยกำหนดช่อง ขนาด และตำแหน่งป้ายให้ชัดเจน"],
+["การสร้างต้นแบบ","ต้นแบบคือชิ้นงานทดลองรุ่นแรก ใช้ตรวจสอบแนวคิด รูปร่าง การทำงาน และปัญหาก่อนผลิตรุ่นสมบูรณ์",["สร้างแบบจำลองอย่างง่าย","ตรวจสอบการประกอบ","บันทึกปัญหาที่พบ"],["วัสดุทดลองหรือวัสดุเหลือใช้","อุปกรณ์ตัดและยึด","แบบร่างที่วางแผนไว้"],"สร้างต้นแบบโดยเริ่มจากส่วนสำคัญ ทดลองใช้งานเบื้องต้น แล้วจดจุดที่ต้องแก้ไข","สร้างแบบจำลองเครื่องกรองน้ำจากขวดใสเพื่อทดลองจัดเรียงชั้นกรองก่อนทำชิ้นงานจริง"],
+["ขั้นตอนการผลิตและประกอบ","ลงมือสร้างชิ้นงานตามแผน โดยทำตามลำดับ ตรวจสอบความถูกต้อง และบันทึกการเปลี่ยนแปลง",["เตรียมวัสดุและอุปกรณ์","ผลิตและประกอบทีละขั้น","ตรวจสอบความเรียบร้อย"],["วัสดุตามแบบ","เครื่องมือประกอบ","รายการตรวจสอบงาน"],"แบ่งงานเป็นขั้นตอน ตั้งแต่ตัด เตรียม ประกอบ ติดตั้ง และตรวจสอบ โดยคำนึงถึงความปลอดภัย","ประกอบโครงกล่องก่อนติดตั้งวงจร จากนั้นตรวจการยึดติดและความเรียบร้อย"]]},
+{title:"การทดสอบและประเมินผล",desc:"ตรวจสอบว่าชิ้นงานทำงานได้ตามเป้าหมายหรือไม่ ด้วยวิธีทดสอบที่เป็นระบบและการบันทึกผลที่ตรวจสอบย้อนกลับได้",color:"#dc5799",tint:"#fff0f7",items:[
+["การวางแผนทดสอบ","กำหนดว่าจะทดสอบอะไร ใช้เครื่องมือใด ทำซ้ำกี่ครั้ง และมีเกณฑ์ใดบอกว่าชิ้นงานผ่าน",["กำหนดตัวแปรและเกณฑ์","ควบคุมเงื่อนไขให้เหมือนกัน","วางแผนการทำซ้ำ"],["แบบบันทึกผล","เครื่องมือวัดที่เกี่ยวข้อง","นาฬิกาจับเวลาหรืออุปกรณ์ทดสอบ"],"เขียนแผนทดสอบให้ชัดเจน ระบุขั้นตอนและเกณฑ์ผ่านก่อนเริ่มทดลอง","ทดสอบเครื่องให้อาหารปลาโดยวัดปริมาณอาหารที่ปล่อยในแต่ละครั้ง"],
+["การเก็บข้อมูลและผลการทดลอง","ข้อมูลที่ดีควรบันทึกตามจริง มีหน่วยวัดชัดเจน และเก็บอย่างเป็นระบบเพื่อใช้วิเคราะห์",["บันทึกผลทันที","ใช้หน่วยวัดให้ถูกต้อง","ทดลองซ้ำเพื่อตรวจสอบ"],["สมุดบันทึกหรือแบบฟอร์ม","เครื่องชั่ง เทอร์โมมิเตอร์ หรือเซนเซอร์","กล้องถ่ายภาพประกอบ"],"บันทึกวันที่ เงื่อนไข ผลการทดลอง และข้อสังเกตในแต่ละครั้ง ไม่แก้ไขข้อมูลให้ตรงกับความคาดหวัง","บันทึกอุณหภูมิและเวลาที่ใช้ในการทำงานของตู้อบจำลองในแต่ละรอบ"],
+["การวิเคราะห์ผล","นำข้อมูลมาจัดหมวดหมู่ คำนวณ หรือทำกราฟ เพื่อดูแนวโน้มและเปรียบเทียบกับเป้าหมาย",["หาค่าเฉลี่ยหรือร้อยละเมื่อเหมาะสม","ทำตารางและกราฟ","เปรียบเทียบกับเกณฑ์"],["เครื่องคิดเลข","โปรแกรมตารางคำนวณ","ตารางและกราฟผลการทดลอง"],"สรุปข้อมูลจากการทดลอง อธิบายว่าผลเป็นไปตามเป้าหมายหรือไม่ และระบุเหตุผลจากหลักฐาน","เปรียบเทียบเวลาการกรองน้ำก่อนและหลังปรับจำนวนชั้นวัสดุกรอง"],
+["สรุปประสิทธิภาพของชิ้นงาน","ประเมินทั้งความสามารถในการทำงาน ความสะดวก ความปลอดภัย ความคงทน และความคุ้มค่า",["ประเมินตามเกณฑ์ที่กำหนด","รับฟังความคิดเห็นผู้ใช้","สรุปจุดเด่นและข้อจำกัด"],["แบบประเมิน","ผลการทดสอบ","ความคิดเห็นจากผู้ทดลองใช้"],"ให้คะแนนตามเกณฑ์และสรุปข้อดี ข้อจำกัด รวมถึงสิ่งที่ควรพัฒนาต่อ","ประเมินกล่องคัดแยกขยะจากความถูกต้องในการแยก ความสะดวก และความแข็งแรง"]]},
+{title:"การปรับปรุงและพัฒนา",desc:"ใช้ผลทดสอบและข้อเสนอแนะมาค้นหาสาเหตุของปัญหา ปรับแก้ต้นแบบ และตรวจสอบอีกครั้งก่อนนำไปใช้งานจริง",color:"#239b72",tint:"#e9fbf3",items:[
+["ปัญหาและข้อบกพร่องที่พบ","รวบรวมปัญหาจากการทดลองและการใช้งานจริง แยกอาการที่เห็นออกจากสาเหตุที่แท้จริง",["ระบุปัญหาให้ชัดเจน","หาสาเหตุจากหลักฐาน","จัดลำดับความสำคัญ"],["บันทึกผลทดสอบ","ภาพถ่ายจุดบกพร่อง","ความคิดเห็นของผู้ทดลองใช้"],"เขียนปัญหาที่พบ พร้อมระบุว่าเกิดเมื่อใด เกิดบ่อยแค่ไหน และส่งผลต่อการใช้งานอย่างไร","ปั๊มน้ำทำงานช้า อาจเกิดจากท่ออุดตัน แหล่งจ่ายไฟไม่เพียงพอ หรือการติดตั้งไม่เหมาะสม"],
+["แนวทางแก้ไขและปรับปรุง","เลือกวิธีแก้ที่ตรงสาเหตุ ทดลองทีละจุด และเปรียบเทียบผลก่อนกับหลังปรับปรุง",["คิดทางเลือกในการแก้ปัญหา","เลือกวิธีที่เหมาะสมและปลอดภัย","ทดสอบซ้ำหลังปรับแก้"],["วัสดุหรืออะไหล่ทดแทน","เครื่องมือปรับแต่ง","แบบบันทึกก่อน–หลัง"],"ระบุสิ่งที่จะเปลี่ยน เหตุผล และผลที่คาดว่าจะเกิด แล้วปรับทีละรายการเพื่อดูผลชัดเจน","เปลี่ยนขนาดท่อหรือปรับตำแหน่งปั๊ม จากนั้นวัดอัตราการไหลของน้ำอีกครั้ง"],
+["ชิ้นงานหลังปรับปรุง","แสดงความเปลี่ยนแปลงของชิ้นงานรุ่นใหม่ พร้อมหลักฐานว่าการแก้ไขช่วยให้ดีขึ้นอย่างไร",["เปรียบเทียบก่อนและหลัง","ตรวจความเรียบร้อยและความปลอดภัย","บันทึกการเปลี่ยนแปลง"],["ภาพถ่ายชิ้นงานสองรุ่น","ผลทดสอบก่อนและหลัง","รายการแก้ไข"],"จัดทำตารางเปรียบเทียบสิ่งที่เปลี่ยนแปลง ผลที่เกิดขึ้น และข้อจำกัดที่ยังเหลืออยู่","เพิ่มฐานรองให้แข็งแรงขึ้น แล้วเปรียบเทียบการรับน้ำหนักกับต้นแบบเดิม"],
+["การนำไปใช้จริงและต่อยอด","พิจารณาว่าชิ้นงานเหมาะกับผู้ใช้และสถานการณ์จริงหรือไม่ รวมถึงการดูแลรักษาและการพัฒนาในอนาคต",["ทดลองใช้ในสถานการณ์จริง","ประเมินความคุ้มค่าและการดูแล","วางแผนการพัฒนาต่อ"],["คู่มือการใช้งาน","แผนบำรุงรักษา","แบบรับความคิดเห็นผู้ใช้"],"ทดลองใช้กับกลุ่มเป้าหมาย เก็บข้อเสนอแนะ จัดทำคำแนะนำ และกำหนดวิธีดูแลรักษา","นำระบบรดน้ำไปทดลองใช้กับแปลงผัก พร้อมจัดทำคู่มือเติมน้ำและตรวจเซนเซอร์"]]}
+];
+const curriculum=document.getElementById('curriculum');
+let allTopics=[];
+sections.forEach((s,si)=>{
+ const section=document.createElement('section');section.className='section';section.style.setProperty('--accent',s.color);section.style.setProperty('--tint',s.tint);
+ const head=document.createElement('div');head.className='section-head';
+ head.innerHTML=`<div class="number">${si+1}</div><div><h2>${si+1}. ${s.title}</h2><p>${s.desc}</p></div>`;
+ const grid=document.createElement('div');grid.className='subtopics';
+ s.items.forEach((it,ii)=>{
+  const index=allTopics.length;allTopics.push({s,si,it,ii});
+  const btn=document.createElement('button');btn.className='topic';btn.type='button';
+  btn.innerHTML=`<span class="subnum">${si+1}.${ii+1}</span><span class="topic-name">${it[0]}</span><span class="arrow">›</span>`;
+  btn.addEventListener('click',()=>openTopic(index));grid.appendChild(btn);
+ });
+ section.append(head,grid);curriculum.appendChild(section);
+});
+const modal=document.getElementById('modal');let active=0;
+function openTopic(i){active=i;const {s,si,it,ii}=allTopics[i];document.documentElement.style.setProperty('--modal-accent',s.color);
+ document.getElementById('modalSection').textContent=`หัวข้อที่ ${si+1} • ${si+1}.${ii+1} ${s.title}`;
+ document.getElementById('modalTitle').textContent=it[0];document.getElementById('description').textContent=it[1];
+ fillList('goals',it[2]);fillList('materials',it[3]);document.getElementById('steps').textContent=it[4];document.getElementById('example').textContent=it[5];
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===allTopics.length-1;
+ modal.classList.add('open');document.body.style.overflow='hidden';document.getElementById('close').focus();
+}
+function fillList(id,items){const ul=document.getElementById(id);ul.innerHTML='';items.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)})}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('close').addEventListener('click',closeModal);
+document.getElementById('prev').addEventListener('click',()=>{if(active>0)openTopic(active-1)});
+document.getElementById('next').addEventListener('click',()=>{if(active<allTopics.length-1)openTopic(active+1)});
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();if(modal.classList.contains('open')&&e.key==='ArrowRight'&&active<allTopics.length-1)openTopic(active+1);if(modal.classList.contains('open')&&e.key==='ArrowLeft'&&active>0)openTopic(active-1)});
+</script>
+<script>
+function _mix(h,t,a){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,u=parseInt(t.slice(1),16),R=u>>16,G=u>>8&255,B=u&255;return"rgb("+Math.round(r+(R-r)*a)+","+Math.round(g+(G-g)*a)+","+Math.round(b+(B-b)*a)+")"}
+var _op=openTopic;openTopic=function(i){_op(i);var d=document.querySelector(".dialog");d.classList.remove("pop");void d.offsetWidth;d.classList.add("pop")};
+(function(){
+var de=document.documentElement,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+try{
+Array.prototype.forEach.call(document.querySelectorAll(".section"),function(el,i){var c=sections[i].color;
+el.style.setProperty("--accentD",_mix(c,"#17134b",.22));el.style.setProperty("--accentL",_mix(c,"#ffffff",.78));el.style.setProperty("--accentS",c+"47")});
+de.className+=" js";
+var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16)};
+var art=document.querySelector(".hero-art"),drag=false,lx=0,ly=0,bx=0,by=0,t=0;
+function tick(){t+=.02;if(!drag&&!rm){bx+=(Math.sin(t)*10-bx)*.08;by+=(Math.sin(t*.7)*22-by)*.08}
+art.style.setProperty("--rx",bx.toFixed(1)+"deg");art.style.setProperty("--ry",by.toFixed(1)+"deg");raf(tick)}
+if(art){tick();
+art.addEventListener("pointerdown",function(e){drag=true;lx=e.clientX;ly=e.clientY;try{art.setPointerCapture(e.pointerId)}catch(_){}});
+art.addEventListener("pointermove",function(e){if(!drag)return;by=Math.max(-60,Math.min(60,by+(e.clientX-lx)*.6));bx=Math.max(-40,Math.min(40,bx-(e.clientY-ly)*.4));lx=e.clientX;ly=e.clientY});
+["pointerup","pointercancel","lostpointercapture"].forEach(function(n){art.addEventListener(n,function(){drag=false})})}
+Array.prototype.forEach.call(document.querySelectorAll(".topic"),function(c){c.classList.add("t3");
+function mv(e){if(rm)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+c.classList.add("on");c.style.setProperty("--tx",(-y*10).toFixed(1)+"deg");c.style.setProperty("--ty",(x*8).toFixed(1)+"deg");c.style.setProperty("--px",x.toFixed(2));c.style.setProperty("--py",y.toFixed(2))}
+function rs(){c.classList.remove("on");["--tx","--ty","--px","--py"].forEach(function(k){c.style.removeProperty(k)})}
+c.addEventListener("pointermove",mv);c.addEventListener("pointerdown",mv);
+["pointerleave","pointerup","pointercancel"].forEach(function(n){c.addEventListener(n,rs)})});
+var secs=document.querySelectorAll(".section");
+function all(){Array.prototype.forEach.call(secs,function(x){x.classList.add("in")})}
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.06});
+Array.prototype.forEach.call(secs,function(x){io.observe(x)});setTimeout(all,4000)}else{all()}
+}catch(err){var q=document.querySelectorAll(".section");for(var i=0;i<q.length;i++)q[i].className+=" in"}
+})();
+</script>
+<script>
+(function(){
+var P=' stroke-linejoin="round" stroke-linecap="round"';
+var S={
+wood:'<path d="M8 22l36-8 12 26-36 8z" fill="#d08a43" stroke="#7a4a22" stroke-width="2.5"'+P+'/><path d="M14 28l34-7M18 38l34-7" stroke="#f1c083" stroke-width="3"'+P+'/>',
+plastic:'<path d="M26 14h12v6l8 10v24q0 4-4 4H22q-4 0-4-4V30l8-10z" fill="#9fe3f5" stroke="#2a86a6" stroke-width="2.5"'+P+'/><rect x="25" y="6" width="14" height="8" rx="2" fill="#f36ba8"/><path d="M24 38h16" stroke="#fff" stroke-width="3"'+P+'/>',
+metal:'<path d="M10 28h36v22H10z" fill="#9db0c4" stroke="#4e657d" stroke-width="2.5"'+P+'/><path d="M10 28l10-10h36L46 28z" fill="#dbe7f3" stroke="#4e657d" stroke-width="2.5"'+P+'/><path d="M46 28l10-10v22L46 50z" fill="#6c849d" stroke="#4e657d" stroke-width="2.5"'+P+'/>',
+paper:'<path d="M14 6h26l12 12v40H14z" fill="#fff" stroke="#6d7fa8" stroke-width="2.5"'+P+'/><path d="M40 6v12h12" fill="#dbe7ff" stroke="#6d7fa8" stroke-width="2.5"'+P+'/><path d="M22 30h22M22 38h22M22 46h14" stroke="#5aa0d8" stroke-width="3"'+P+'/>',
+ruler:'<g transform="rotate(-25 32 32)"><rect x="4" y="22" width="56" height="20" rx="3" fill="#ffd36b" stroke="#a8761f" stroke-width="2.5"/><path d="M13 22v8M21 22v6M29 22v8M37 22v6M45 22v8M53 22v6" stroke="#a8761f" stroke-width="2.5"/></g>',
+scale:'<rect x="14" y="10" width="36" height="7" rx="3" fill="#cfd8ff" stroke="#3f55b0" stroke-width="2.5"/><path d="M10 54h44l-4-34H14z" fill="#8fa8ff" stroke="#3f55b0" stroke-width="2.5"'+P+'/><circle cx="32" cy="37" r="10" fill="#fff" stroke="#3f55b0" stroke-width="2.5"/><path d="M32 37l5-6" stroke="#e5484d" stroke-width="3"'+P+'/>',
+scissors:'<circle cx="18" cy="48" r="8" fill="none" stroke="#e5484d" stroke-width="4"/><circle cx="46" cy="48" r="8" fill="none" stroke="#e5484d" stroke-width="4"/><path d="M22 41L46 8M42 41L18 8" stroke="#64748b" stroke-width="4"'+P+'/>',
+tag:'<path d="M8 8h24l24 24-24 24L8 32z" fill="#ffd36b" stroke="#a8761f" stroke-width="2.5"'+P+'/><circle cx="20" cy="20" r="4" fill="#fff" stroke="#a8761f" stroke-width="2"/>',
+beaker:'<path d="M22 8h20M26 8v16L12 50q-2 6 4 6h32q6 0 4-6L38 24V8" fill="#e8fbff" stroke="#2a86a6" stroke-width="2.5"'+P+'/><path d="M17 42h30l5 9q1 5-4 5H16q-5 0-4-5z" fill="#5fc4ee"/>',
+gauge:'<path d="M8 46A24 24 0 0 1 56 46z" fill="#fff" stroke="#6d4cff" stroke-width="2.5"'+P+'/><path d="M32 46l12-16" stroke="#e5484d" stroke-width="3"'+P+'/><circle cx="32" cy="46" r="4" fill="#6d4cff"/><path d="M14 40l4 2M32 26v4M50 40l-4 2" stroke="#6d4cff" stroke-width="2.5"/>',
+cubes:'<rect x="8" y="32" width="22" height="22" rx="3" fill="#d08a43" stroke="#7a4a22" stroke-width="2"/><rect x="34" y="32" width="22" height="22" rx="3" fill="#9db0c4" stroke="#4e657d" stroke-width="2"/><rect x="21" y="8" width="22" height="22" rx="3" fill="#f47eb0" stroke="#bd477f" stroke-width="2"/>',
+chart:'<rect x="8" y="8" width="48" height="48" rx="6" fill="#fff" stroke="#3471c9" stroke-width="2.5"/><rect x="16" y="34" width="8" height="14" fill="#35b8ff"/><rect x="28" y="24" width="8" height="24" fill="#6d4cff"/><rect x="40" y="16" width="8" height="32" fill="#28bd91"/>',
+plan:'<rect x="6" y="12" width="52" height="40" rx="4" fill="#2f6fd6" stroke="#1b3f8f" stroke-width="2.5"/><path d="M14 44l14-20 10 12 6-8 6 16z" fill="none" stroke="#fff" stroke-width="2.5"'+P+'/><path d="M12 20h14" stroke="#9cc4ff" stroke-width="2.5"'+P+'/>'};
+var M=[[/ไม้บรรทัด|ตลับเมตร/,'s','ruler'],[/เครื่องชั่ง/,'s','scale'],[/กรรไกร|คัตเตอร์|ตัด/,'s','scissors'],[/ไขควง|คีม|ปรับแต่ง|อะไหล่/,'e','🔧'],[/กาว|นอต|ยึด/,'e','🔩'],[/กล่องเก็บ|เครื่องมือประกอบ/,'e','🧰'],[/แว่นตา/,'e','🥽'],[/ถุงมือ/,'e','🧤'],[/นาฬิกา/,'e','⏱️'],[/กล้อง|ภาพถ่าย/,'e','📷'],[/เครื่องคิดเลข/,'e','🧮'],[/โปรแกรม/,'e','💻'],[/สายไฟ|เซนเซอร์/,'e','🔌'],[/ดินสอ|จดแนวคิด/,'e','✏️'],[/ป้ายชื่อ|ราคา/,'s','tag'],[/^กระดาษ$/,'s','paper'],[/พลาสติก|อะคริลิก/,'s','plastic'],[/โลหะ กระดาษ/,'e','♻️'],[/ไม้/,'s','wood'],[/โลหะ/,'s','metal'],[/บำรุง/,'e','🗓️'],[/กระดาษกราฟ|สมุด|คู่มือ|แบบฟอร์ม|แบบบันทึก|แบบรับ/,'e','📒'],[/ความคิดเห็น|สำรวจ/,'e','💬'],[/ประเมิน|ตรวจสอบ|แก้ไข/,'e','📋'],[/ตาราง|กราฟ|ข้อมูล|ผลทดสอบ|ผลการทดสอบ|ผลการทดลอง/,'s','chart'],[/น้ำ|ภาชนะ/,'s','beaker'],[/อุปกรณ์ทดสอบ|เครื่องมือวัด|อุปกรณ์วัด/,'s','gauge'],[/ตัวอย่างวัสดุ|ตัวอย่างชิ้นงาน|วัสดุ/,'s','cubes'],[/แบบ|แผนภาพ|ภาพแสดง/,'s','plan']];
+function icon(t,key){var m=key||t;for(var i=0;i<M.length;i++){if(M[i][0].test(m)){return M[i][1]==='s'?'<svg viewBox="0 0 64 64" aria-hidden="true">'+S[M[i][2]]+'</svg>':M[i][2]}}return '📦'}
+function tile(t,key){var w=document.createElement('span');w.className='mico';w.setAttribute('aria-hidden','true');w.innerHTML=icon(t,key);return w}
+try{
+var g=document.getElementById('gal');
+[['ไม้'],['พลาสติก'],['โลหะ'],['กระดาษ'],['ไม้บรรทัด'],['เครื่องชั่ง'],['กรรไกร'],['ไขควง / คีม','ไขควง'],['กาว / นอต','กาว'],['แว่นตานิรภัย'],['ถุงมือ'],['กล่องเครื่องมือ','กล่องเก็บ']].forEach(function(x){var d=document.createElement('div');d.className='gtile';d.appendChild(tile(x[0],x[1]));var l=document.createElement('span');l.textContent=x[0];d.appendChild(l);g.appendChild(d)});
+var _o2=openTopic;openTopic=function(i){_o2(i);var ul=document.getElementById('materials');ul.className='mats';Array.prototype.forEach.call(ul.children,function(li){var t=li.textContent;li.className='mat';li.textContent='';li.appendChild(tile(t));var s=document.createElement('span');s.textContent=t;li.appendChild(s)})};
+}catch(e){}
+})();
+</script>
+</body></html>
